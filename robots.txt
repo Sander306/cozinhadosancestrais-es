@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://es.cozinhadosancestrais.com.br/sitemap.xml
