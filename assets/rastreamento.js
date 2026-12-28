@@ -25,7 +25,7 @@
   var C = window.RASTREIO || {};
   var w = window, d = document;
   var BLOG = false;
-  var PAGINA = "vendas_es";
+  var PAGINA = "vendas_es" + (location.pathname.split("/")[1] ? "_" + location.pathname.split("/")[1] : "");
 
   // ---------- catálogo (código do produto na Hotmart) ----------
   var LIVROS = {
@@ -260,7 +260,7 @@
       evento("view_item_list", { item_list_id: PAGINA, item_list_name: "Catálogo en español", items: lista });
     }
     links.forEach(function (a) {
-      var l = livroDoLink(a); if (!l) return;
+      var l = livroDoLink(a); if (!l || a.hasAttribute("data-fijo")) return;
       quandoVisivel(a, function () {
         if (vistos["v" + l.id]) return; vistos["v" + l.id] = 1;
         evento("view_item", { currency: "USD", value: l.preco, items: [item(l)] });
@@ -324,12 +324,12 @@
     var box = d.createElement("div");
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Aviso de cookies");
-    box.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:#17271C;color:#FBF7F0;" +
-      "padding:14px 16px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;z-index:9999";
-    box.innerHTML = 'Usamos cookies para medir las visitas y mostrar anuncios. Vea nuestra <a href="/privacidad/" style="color:#D4A346">Política de Privacidad</a>.' +
-      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
-      '<button data-c="concedido" style="background:#C03E1B;color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer">' + (neg ? "Aceptar" : "De acuerdo") + '</button>' +
-      '<button data-c="negado" style="background:transparent;color:#FBF7F0;border:1px solid #EBDCCE;border-radius:10px;padding:8px 16px;cursor:pointer">Rechazar</button></div>';
+    box.style.cssText = "position:fixed;left:8px;right:8px;bottom:" + (d.querySelector(".barra") ? 78 : 8) + "px;max-width:560px;margin:0 auto;background:#17271C;color:#FBF7F0;" +
+      "display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;z-index:9999";
+    box.innerHTML = '<span>Usamos cookies para medir visitas y anuncios. <a href="/privacidad/" style="color:#D4A346">Privacidad</a></span>' +
+      '<div style="display:flex;gap:6px;flex-shrink:0">' +
+      '<button data-c="concedido" style="background:#C03E1B;color:#fff;border:0;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;cursor:pointer">' + (neg ? "Aceptar" : "De acuerdo") + '</button>' +
+      '<button data-c="negado" style="background:transparent;color:#FBF7F0;border:1px solid #EBDCCE;border-radius:10px;padding:8px 10px;font-size:12.5px;cursor:pointer">Rechazar</button></div>';
     box.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-c");
       if (!v) return;
